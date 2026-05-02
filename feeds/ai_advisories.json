@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AI-2024-0001",
+    "title": "Unverified model weight authors",
+    "severity": "high",
+    "summary": "Model weights from community authors lack cryptographic provenance verification. Weights may be backdoored or modified.",
+    "affected_kinds": ["model-weight"],
+    "affected_trust": ["community", "unknown"],
+    "remediation": "Use weights from verified vendor sources or verify SHA-256 hashes against official releases."
+  },
+  {
+    "id": "AI-2024-0002",
+    "title": "Community MCP server execution risk",
+    "severity": "medium",
+    "summary": "Community MCP servers run as subprocesses with full user permissions. Malicious servers can exfiltrate data or execute arbitrary code.",
+    "affected_kinds": ["mcp-server"],
+    "affected_trust": ["community"],
+    "remediation": "Run community MCP servers inside a sandbox (gVisor container). Review server source before use."
+  },
+  {
+    "id": "AI-2024-0003",
+    "title": "Unversioned prompt templates",
+    "severity": "info",
+    "summary": "Prompt templates without version pinning can change silently, altering agent behavior without a code review gate.",
+    "affected_kinds": ["prompt-template"],
+    "affected_trust": ["first-party"],
+    "remediation": "Store prompt templates in version control and pin them by content hash in your SBOM."
+  },
+  {
+    "id": "AI-2024-0004",
+    "title": "Agent framework supply chain risk",
+    "severity": "medium",
+    "summary": "Agent frameworks (LangGraph, CrewAI, AutoGen) have broad permissions and execute arbitrary tool calls. A compromised version can take over agent behavior.",
+    "affected_kinds": ["agent-framework"],
+    "affected_trust": ["open-source"],
+    "remediation": "Pin exact versions. Enable Dependabot alerts. Review changelogs before upgrading."
+  }
+]
